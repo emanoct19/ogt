@@ -1,0 +1,610 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login - Oman GreenTrack</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(to right,#0e8f4f,#0a6f3d);
+}
+
+/* PAGE */
+
+.page{
+width:85%;
+max-width:1400px;
+margin:auto;
+background:#f4f7f5;
+min-height:100vh;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+display:flex;
+flex-direction:column;
+}
+
+/* HEADER */
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 40px;
+background:linear-gradient(to right,#0f9d58,#0a7d44);
+color:white;
+}
+
+/* LOGO */
+
+.logo{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.logo img{
+height:80px;
+width:80px;
+object-fit:contain;
+}
+
+/* TITLE */
+
+.title{
+font-size:24px;
+font-weight:700;
+letter-spacing:1px;
+}
+
+/* NAV */
+
+.nav{
+display:flex;
+gap:25px;
+}
+
+.nav a{
+color:white;
+text-decoration:none;
+font-size:15px;
+font-weight:500;
+transition:0.3s;
+}
+
+.nav a:hover{
+color:#dcedc1;
+}
+
+/* MAIN SECTION */
+
+.main{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:60px 20px;
+}
+
+/* LOGIN CARD */
+
+.login-container{
+background:white;
+width:100%;
+max-width:460px;
+padding:45px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.login-container:hover{
+transform:translateY(-5px);
+box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
+
+/* LOGIN TITLE */
+
+.login-title{
+text-align:center;
+margin-bottom:35px;
+}
+
+.login-title h2{
+font-size:36px;
+color:#0a6f3d;
+margin-bottom:10px;
+}
+
+.login-title p{
+color:#666;
+font-size:15px;
+}
+
+/* LABELS */
+
+label{
+font-weight:600;
+color:#444;
+display:block;
+margin-bottom:10px;
+}
+
+/* INPUTS */
+
+input,
+select{
+width:100%;
+padding:15px;
+margin-bottom:18px;
+border-radius:12px;
+border:1px solid #d9dfdc;
+font-family:'Poppins',sans-serif;
+font-size:15px;
+transition:0.3s;
+background:#fafafa;
+}
+
+input:focus,
+select:focus{
+border-color:#0f9d58;
+outline:none;
+box-shadow:0 0 10px rgba(15,157,88,0.2);
+background:white;
+}
+
+/* BUTTON */
+
+button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:30px;
+background:linear-gradient(to right,#0f9d58,#0a7d44);
+color:white;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+margin-top:10px;
+}
+
+button:hover{
+transform:scale(1.02);
+box-shadow:0 8px 18px rgba(0,0,0,0.15);
+}
+
+/* TOGGLE TEXT */
+
+.toggle-text{
+text-align:center;
+margin-top:18px;
+color:#0f9d58;
+cursor:pointer;
+font-weight:500;
+transition:0.3s;
+}
+
+.toggle-text:hover{
+opacity:0.7;
+}
+
+/* FOOTER */
+
+footer{
+background:#0a7d44;
+color:white;
+padding:30px;
+text-align:center;
+}
+
+footer p{
+margin:8px 0;
+font-size:14px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.header{
+flex-direction:column;
+gap:20px;
+}
+
+.nav{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.login-container{
+padding:35px 25px;
+}
+
+.login-title h2{
+font-size:30px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<!-- HEADER -->
+
+<header class="header">
+
+<div class="logo">
+<img src="logo.jpeg" alt="Logo">
+<div class="title">Oman GreenTrack</div>
+</div>
+
+<nav class="nav">
+<a href="Home.html">Home</a>
+<a href="Services.html">Services</a>
+<a href="Recycling Awareness.html">Awareness</a>
+<a href="Contactus.html">Contact</a>
+<a href="login.html">Login</a>
+</nav>
+
+</header>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<div class="login-container">
+
+<div class="login-title">
+
+<h2>🔐 Login Portal</h2>
+
+<p>
+Access your Oman GreenTrack account to report and manage waste related issues.
+</p>
+
+</div>
+
+<label>Select Role:</label>
+
+<select id="role" onchange="showForm()">
+
+<option value="citizen">Citizen</option>
+
+<option value="employee">Employee</option>
+
+<option value="admin">Admin</option>
+
+<option value="company">Company</option>
+
+</select>
+
+<!-- CITIZEN LOGIN -->
+
+<div id="citizenForm">
+
+<h3 style="margin-bottom:20px; color:#0a6f3d;">
+Citizen Login
+</h3>
+
+<input type="email" id="citizenEmail" placeholder="Email Address">
+
+<input type="password" id="citizenPassword" placeholder="Password">
+
+<button onclick="loginCitizen()">
+Login
+</button>
+
+<p class="toggle-text" onclick="toggleSignup()">
+Don't have an account? Sign Up
+</p>
+
+</div>
+
+<!-- SIGNUP -->
+
+<div id="signupForm" style="display:none;">
+
+<h3 style="margin-bottom:20px; color:#0a6f3d;">
+Citizen Sign Up
+</h3>
+
+<input type="text" id="name" placeholder="Full Name">
+
+<input type="email" id="signupEmail" placeholder="Email Address">
+
+<input type="password" id="signupPassword" placeholder="Password">
+
+<button onclick="signup()">
+Create Account
+</button>
+
+<p class="toggle-text" onclick="toggleSignup()">
+Already have an account? Login
+</p>
+
+</div>
+
+<!-- OTHER LOGIN -->
+
+<div id="otherForm" style="display:none;">
+
+<h3 style="margin-bottom:20px; color:#0a6f3d;">
+Admin / Employee / Company Login
+</h3>
+
+<input type="email" id="otherEmail" placeholder="Email Address">
+
+<input type="password" id="otherPassword" placeholder="Password">
+
+<button onclick="loginOther()">
+Login
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>© 2026 Oman GreenTrack. All rights reserved.</p>
+
+<p>Contact: info@omangreentrack.com</p>
+
+<p>Keeping Oman Clean, One Report at a Time 🌿</p>
+
+</footer>
+
+</div>
+
+<script type="module">
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBGLMLoKwS2xrkHp92wLNB9_nsu7QkNYKc",
+  authDomain: "greentrackoman-3524f.firebaseapp.com",
+  projectId: "greentrackoman-3524f",
+  storageBucket: "greentrackoman-3524f.firebasestorage.app",
+  messagingSenderId: "619169178744",
+  appId: "1:619169178744:web:39713fb0fe071ae57eb98d"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+
+
+function showForm(){
+
+let role=document.getElementById("role").value
+
+document.getElementById("citizenForm").style.display="none"
+document.getElementById("signupForm").style.display="none"
+document.getElementById("otherForm").style.display="none"
+
+if(role==="citizen"){
+
+document.getElementById("citizenForm").style.display="block"
+
+}else{
+
+document.getElementById("otherForm").style.display="block"
+
+if(role==="admin"){
+document.getElementById("otherTitle").innerHTML="Admin Login"
+}
+
+if(role==="employee"){
+document.getElementById("otherTitle").innerHTML="Employee Login"
+}
+
+if(role==="company"){
+document.getElementById("otherTitle").innerHTML="Company Login"
+}
+
+}
+
+}
+
+function toggleSignup(){
+
+let signup=document.getElementById("signupForm")
+let login=document.getElementById("citizenForm")
+
+if(signup.style.display==="none"){
+
+signup.style.display="block"
+login.style.display="none"
+
+}else{
+
+signup.style.display="none"
+login.style.display="block"
+
+}
+
+}
+
+window.toggleSignup = toggleSignup;
+
+async function loginCitizen(){
+
+let email = document.getElementById("citizenEmail").value;
+let password = document.getElementById("citizenPassword").value;
+
+if(email === "" || password === ""){
+alert("Please fill all fields");
+return;
+}
+
+try{
+
+const userCredential =
+await signInWithEmailAndPassword(auth,email,password);
+
+const user = userCredential.user;
+
+const querySnapshot = await getDocs(collection(db,"users"));
+
+querySnapshot.forEach((doc) => {
+
+const data = doc.data();
+
+if(data.uid === user.uid){
+
+if(data.role === "Citizen"){
+
+window.location.href = "Citizen Dashboard.html";
+
+}
+
+}
+
+});
+
+}catch(error){
+
+alert("Invalid email or password");
+
+}
+
+}
+
+async function signup(){
+
+let name = document.getElementById("name").value;
+let email = document.getElementById("signupEmail").value;
+let password = document.getElementById("signupPassword").value;
+
+if(name === "" || email === "" || password === ""){
+alert("Please fill all fields");
+return;
+}
+
+try{
+
+const userCredential =
+await createUserWithEmailAndPassword(auth,email,password);
+
+const user = userCredential.user;
+
+await addDoc(collection(db,"users"),{
+
+uid: user.uid,
+fullName: name,
+email: email,
+role: "Citizen"
+
+});
+
+alert("Account created successfully!");
+
+toggleSignup();
+
+}catch(error){
+
+alert(error.message);
+
+}
+
+}
+
+async function loginOther(){
+
+let email = document.getElementById("otherEmail").value;
+let password = document.getElementById("otherPassword").value;
+
+if(email === "" || password === ""){
+alert("Please fill all fields");
+return;
+}
+
+try{
+
+const userCredential =
+await signInWithEmailAndPassword(auth,email,password);
+
+const user = userCredential.user;
+
+const querySnapshot = await getDocs(collection(db,"users"));
+
+querySnapshot.forEach((doc) => {
+
+const data = doc.data();
+
+if(data.uid === user.uid){
+
+if(data.role === "Admin"){
+
+window.location.href = "Admin Dashboard.html";
+
+}
+
+else if(data.role === "Employee"){
+
+window.location.href = "Employee Dashboard.html";
+
+}
+
+else if(data.role === "Company"){
+
+window.location.href = "company dashboard.html";
+
+}
+
+}
+
+});
+
+}catch(error){
+
+alert("Invalid email or password");
+
+}
+
+}
+
+window.showForm = showForm;
+window.toggleSignup = toggleSignup;
+window.loginCitizen = loginCitizen;
+window.loginOther = loginOther;
+window.signup = signup;
+
+</script>
+
+</body>
+</html>

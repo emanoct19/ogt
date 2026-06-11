@@ -1,0 +1,583 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Oman GreenTrack - Recycling Awareness</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(to right,#0e8f4f,#0a6f3d);
+}
+
+/* PAGE */
+
+.page{
+width:85%;
+max-width:1400px;
+margin:auto;
+background:#f4f7f5;
+min-height:100vh;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* HEADER */
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 40px;
+background:linear-gradient(to right,#0f9d58,#0a7d44);
+color:white;
+}
+
+/* LOGO */
+
+.logo{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.logo img{
+height:80px;
+width:80px;
+object-fit:contain;
+}
+
+/* TITLE */
+
+.title{
+font-size:24px;
+font-weight:700;
+letter-spacing:1px;
+}
+
+/* NAV */
+
+.nav{
+display:flex;
+gap:25px;
+}
+
+.nav a{
+color:white;
+text-decoration:none;
+font-size:15px;
+font-weight:500;
+transition:0.3s;
+}
+
+.nav a:hover{
+color:#dcedc1;
+}
+
+/* SECTION */
+
+.section{
+padding:70px 60px;
+border-bottom:1px solid #d9dfdc;
+}
+
+/* INTRO */
+
+.intro{
+text-align:center;
+margin-bottom:50px;
+}
+
+.intro h1{
+font-size:48px;
+color:#0a6f3d;
+margin-bottom:20px;
+}
+
+.intro p{
+font-size:18px;
+color:#555;
+max-width:800px;
+margin:auto;
+line-height:1.8;
+}
+
+/* CARDS */
+
+.cards{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:35px;
+margin-top:50px;
+}
+
+.card{
+width:240px;
+height:240px;
+perspective:1000px;
+}
+
+.inner{
+width:100%;
+height:100%;
+position:relative;
+transform-style:preserve-3d;
+transition:0.7s;
+}
+
+.card:hover .inner{
+transform:rotateY(180deg);
+}
+
+.front,
+.back{
+position:absolute;
+width:100%;
+height:100%;
+border-radius:18px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+backface-visibility:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.front{
+background:white;
+color:#333;
+}
+
+.front img{
+width:80px;
+margin-bottom:15px;
+transition:0.3s;
+}
+
+.card:hover img{
+transform:scale(1.1);
+}
+
+.front p{
+font-weight:600;
+font-size:18px;
+}
+
+.back{
+background:linear-gradient(to right,#0f9d58,#0a7d44);
+color:white;
+transform:rotateY(180deg);
+line-height:1.7;
+font-size:16px;
+}
+
+/* GAME */
+
+.game{
+text-align:center;
+}
+
+.game h2{
+font-size:36px;
+color:#0a6f3d;
+margin-bottom:20px;
+}
+
+.game p{
+color:#555;
+margin-bottom:30px;
+}
+
+/* BUTTON */
+
+button{
+padding:14px 30px;
+border:none;
+border-radius:30px;
+background:linear-gradient(to right,#0f9d58,#0a7d44);
+color:white;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 8px 18px rgba(0,0,0,0.15);
+}
+
+.hidden{
+display:none;
+}
+
+/* GAME ITEMS */
+
+.items,
+.bins{
+display:flex;
+justify-content:center;
+gap:25px;
+margin-top:30px;
+flex-wrap:wrap;
+}
+
+.items div{
+font-size:35px;
+cursor:grab;
+background:white;
+padding:15px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.bins div{
+background:white;
+padding:25px 35px;
+border-radius:15px;
+border:2px dashed #0f9d58;
+font-weight:600;
+color:#0a6f3d;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* RESULT */
+
+#result{
+margin-top:20px;
+font-size:20px;
+font-weight:600;
+color:#0a6f3d;
+}
+
+/* EVENT + REPORT */
+
+.info-container{
+display:flex;
+gap:30px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.event,
+.report{
+flex:1;
+min-width:300px;
+background:white;
+padding:35px;
+border-radius:18px;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+.event:hover,
+.report:hover{
+transform:translateY(-5px);
+box-shadow:0 12px 25px rgba(0,0,0,0.12);
+}
+
+.event h3,
+.report h3{
+color:#0f9d58;
+margin-bottom:20px;
+font-size:24px;
+}
+
+.event ul{
+padding-left:20px;
+color:#444;
+line-height:2;
+}
+
+.report p{
+color:#555;
+margin-bottom:20px;
+line-height:1.8;
+}
+
+/* FOOTER */
+
+footer{
+background:#0a7d44;
+color:white;
+padding:30px;
+text-align:center;
+}
+
+footer p{
+margin:8px 0;
+font-size:14px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.header{
+flex-direction:column;
+gap:20px;
+}
+
+.nav{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.section{
+padding:50px 30px;
+}
+
+.intro h1{
+font-size:38px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<!-- HEADER -->
+
+<header class="header">
+
+<div class="logo">
+<img src="logo.jpeg" alt="Logo">
+<div class="title">Oman GreenTrack</div>
+</div>
+
+<nav class="nav">
+<a href="Home.html">Home</a>
+<a href="Services.html">Services</a>
+<a href="Recycling Awareness.html">Awareness</a>
+<a href="Contactus.html">Contact</a>
+<a href="login.html">Login</a>
+</nav>
+
+</header>
+
+<!-- INTRO -->
+
+<section class="section">
+
+<div class="intro">
+
+<h1>♻️ Recycling Awareness</h1>
+
+<p>
+Recycling helps reduce pollution, conserve natural resources, and create a cleaner environment for future generations. Oman GreenTrack encourages citizens to participate in sustainable waste management practices and support environmental awareness initiatives across Oman.
+</p>
+
+</div>
+
+<!-- CARDS -->
+
+<div class="cards">
+
+<div class="card">
+<div class="inner">
+
+<div class="front">
+<img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png">
+<p>Separate Waste</p>
+</div>
+
+<div class="back">
+Separate plastic, paper, and metal waste properly before disposal.
+</div>
+
+</div>
+</div>
+
+<div class="card">
+<div class="inner">
+
+<div class="front">
+<img src="https://cdn-icons-png.flaticon.com/512/679/679720.png">
+<p>Recycle Smart</p>
+</div>
+
+<div class="back">
+Clean recyclable materials before placing them into recycling bins.
+</div>
+
+</div>
+</div>
+
+<div class="card">
+<div class="inner">
+
+<div class="front">
+<img src="https://cdn-icons-png.flaticon.com/512/2909/2909768.png">
+<p>Reduce Waste</p>
+</div>
+
+<div class="back">
+Reuse items whenever possible to minimize unnecessary waste production.
+</div>
+
+</div>
+</div>
+
+<div class="card">
+<div class="inner">
+
+<div class="front">
+<img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png">
+<p>Community Help</p>
+</div>
+
+<div class="back">
+Participate in environmental campaigns and community cleanup activities.
+</div>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- GAME -->
+
+<section class="section game">
+
+<h2>🎮 Recycling Game</h2>
+
+<p>Test your recycling knowledge by dragging items into the correct recycling category.</p>
+
+<button onclick="startGame()">Start Game</button>
+
+<div id="gameArea" class="hidden">
+
+<div class="items">
+
+<div draggable="true" ondragstart="drag(event)" id="plastic">🥤</div>
+<div draggable="true" ondragstart="drag(event)" id="plastic2">🧴</div>
+
+<div draggable="true" ondragstart="drag(event)" id="paper">📄</div>
+<div draggable="true" ondragstart="drag(event)" id="paper2">📦</div>
+
+<div draggable="true" ondragstart="drag(event)" id="metal">🥫</div>
+<div draggable="true" ondragstart="drag(event)" id="metal2">🔩</div>
+
+</div>
+
+<div class="bins">
+
+<div ondrop="drop(event)" ondragover="allowDrop(event)" data-type="plastic">
+Plastic
+</div>
+
+<div ondrop="drop(event)" ondragover="allowDrop(event)" data-type="paper">
+Paper
+</div>
+
+<div ondrop="drop(event)" ondragover="allowDrop(event)" data-type="metal">
+Metal
+</div>
+
+</div>
+
+<p id="result"></p>
+
+</div>
+
+</section>
+
+<!-- EVENT + REPORT -->
+
+<section class="section">
+
+<div class="info-container">
+
+<div class="event">
+
+<h3>🌊 Community Event</h3>
+
+<ul>
+<li>Beach Cleanup – Muscat</li>
+<li>Date: 10 May 2026</li>
+<li>Time: 5:30 PM</li>
+<li>Location: Beach Park</li>
+</ul>
+
+</div>
+
+<div class="report">
+
+<h3>📍 Report Waste Issues</h3>
+
+<p>
+Help us maintain a cleaner Oman by reporting waste management problems in your area quickly and efficiently.
+</p>
+
+<button onclick="window.location.href='citizen dashboard.html#report'">
+Report Now
+</button>
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>© 2026 Oman GreenTrack. All rights reserved.</p>
+
+<p>Contact: info@omangreentrack.com</p>
+
+<p>Keeping Oman Clean, One Report at a Time 🌿</p>
+
+</footer>
+
+</div>
+
+<script>
+
+function startGame(){
+document.getElementById("gameArea").classList.remove("hidden")
+}
+
+function allowDrop(e){
+e.preventDefault()
+}
+
+function drag(e){
+e.dataTransfer.setData("text",e.target.id)
+}
+
+function drop(e){
+e.preventDefault()
+
+let data=e.dataTransfer.getData("text")
+let type=e.target.getAttribute("data-type")
+
+if(data.includes(type)){
+document.getElementById("result").innerText="Correct ✅"
+}else{
+document.getElementById("result").innerText="Wrong ❌"
+}
+}
+
+</script>
+
+</body>
+</html>

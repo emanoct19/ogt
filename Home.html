@@ -1,0 +1,400 @@
+<html>
+<head>
+<title>Oman GreenTrack</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(to right, #0e8f4f, #0a6f3d);
+}
+
+/* PAGE */
+
+.page{
+    width:85%;
+    max-width:1400px;
+    margin:auto;
+    background:#f4f7f5;
+    min-height:100vh;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* HEADER */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 40px;
+    background:linear-gradient(to right, #0f9d58, #0a7d44);
+    color:white;
+}
+
+/* LOGO */
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo img{
+    height:80px;
+    width:80px;
+    object-fit:contain;
+}
+
+/* TITLE */
+
+.title{
+    font-size:24px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+/* NAVBAR */
+
+.nav{
+    display:flex;
+    gap:25px;
+}
+
+.nav a{
+    color:white;
+    text-decoration:none;
+    font-size:15px;
+    font-weight:500;
+    transition:0.3s;
+    position:relative;
+}
+
+.nav a:hover{
+    color:#dcedc1;
+}
+
+/* SECTION */
+
+.section{
+    padding:70px 60px;
+    border-bottom:1px solid #d9dfdc;
+}
+
+/* SLOGAN */
+
+.slogan{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.slogan h1{
+    font-size:50px;
+    color:#0a6f3d;
+    margin-bottom:15px;
+}
+
+.slogan p{
+    color:#555;
+    font-size:18px;
+}
+
+/* ROW */
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+/* BOXES */
+
+.box,
+.services{
+    flex:1;
+    min-width:300px;
+    background:white;
+    padding:35px;
+    border-radius:18px;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.box:hover,
+.services:hover{
+    transform:translateY(-6px);
+    box-shadow:0 12px 25px rgba(0,0,0,0.12);
+}
+
+.box h3,
+.services h3{
+    color:#0f9d58;
+    margin-bottom:20px;
+    font-size:24px;
+}
+
+.box p,
+.services p{
+    margin-bottom:12px;
+    color:#444;
+    line-height:1.7;
+}
+
+/* FLIP CARD */
+
+.flip-card{
+    width:280px;
+    height:200px;
+    perspective:1000px;
+}
+
+.flip-inner{
+    width:100%;
+    height:100%;
+    position:relative;
+    transform-style:preserve-3d;
+    transition:0.7s;
+}
+
+.flip-card:hover .flip-inner{
+    transform:rotateY(180deg);
+}
+
+.front,
+.back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:18px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    backface-visibility:hidden;
+}
+
+.front{
+    background:linear-gradient(to right, #a8e6cf, #dcedc1);
+    color:#0a6f3d;
+    font-size:24px;
+    font-weight:600;
+}
+
+.back{
+    background:linear-gradient(to right, #0f9d58, #0a7d44);
+    color:white;
+    transform:rotateY(180deg);
+    line-height:1.6;
+}
+
+/* BUTTON */
+
+button{
+    padding:15px 35px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(to right, #0f9d58, #0a7d44);
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 8px 18px rgba(0,0,0,0.15);
+}
+
+/* FOOTER */
+
+footer{
+    background:#0a7d44;
+    color:white;
+    padding:30px;
+    text-align:center;
+}
+
+footer p{
+    margin:8px 0;
+    font-size:14px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.header{
+    flex-direction:column;
+    gap:20px;
+}
+
+.nav{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.section{
+    padding:50px 30px;
+}
+
+.slogan h1{
+    font-size:38px;
+}
+
+.row{
+    justify-content:center;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<!-- HEADER -->
+
+<header class="header">
+
+<div class="logo">
+<img src="logo.jpeg" alt="Logo">
+<div class="title">Oman GreenTrack</div>
+</div>
+
+<nav class="nav">
+<a href="Home.html">Home</a>
+<a href="Services.html">Services</a>
+<a href="Recycling Awareness.html">Awareness</a>
+<a href="Contactus.html">Contact</a>
+<a href="login.html">Login</a>
+</nav>
+
+</header>
+
+<!-- SECTION 1 -->
+
+<div class="section">
+
+<div class="slogan">
+<h1>Small Steps, Big Impact 🌍</h1>
+<p>Join us in creating a cleaner and more sustainable Oman</p>
+</div>
+
+<div class="row">
+
+<div class="box">
+
+<h3>About Our Platform</h3>
+
+<p>Oman GreenTrack is a smart platform designed to help citizens report waste issues in their area quickly and easily.</p>
+
+<p>It connects users with municipal authorities, allowing faster responses and improved waste management processes.</p>
+
+<p>By using this system, individuals can contribute to a cleaner environment and support sustainable development in Oman.</p>
+
+</div>
+
+<div class="flip-card">
+
+<div class="flip-inner">
+
+<div class="front">
+💡 Fun Fact
+</div>
+
+<div class="back">
+Oman produces around 1.7–3.1 million tons of waste yearly.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SECTION 2 -->
+
+<div class="section">
+
+<div class="row">
+
+<div class="flip-card">
+
+<div class="flip-inner">
+
+<div class="front">
+♻️ Did You Know?
+</div>
+
+<div class="back">
+Oman aims to recycle up to 80% of waste by 2040.
+</div>
+
+</div>
+
+</div>
+
+<div class="services">
+
+<h3>What We Do</h3>
+
+<p>📍 Report waste issues with location and details.</p>
+
+<p>📊 Track submitted reports and their status.</p>
+
+<p>🚛 Support faster waste collection by authorities.</p>
+
+<p>🌱 Promote environmental awareness and sustainability.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CTA -->
+
+<div class="section" style="text-align:center;">
+
+<h2 style="margin-bottom:25px; color:#0a6f3d;">
+Just one click away from a better environment
+</h2>
+
+<button onclick="window.location.href='citizen dashboard.html#report'">
+Report Now
+</button>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>© 2026 Oman GreenTrack. All rights reserved.</p>
+
+<p>Contact: info@omangreentrack.com</p>
+
+<p>Keeping Oman Clean, One Report at a Time 🌿</p>
+
+</footer>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,408 @@
+<html>
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Company Waste Report - Oman GreenTrack</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== GENERAL ===== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(to right,#0e8f4f,#0a6f3d);
+}
+
+/* ===== PAGE ===== */
+
+.page{
+width:85%;
+max-width:1400px;
+margin:auto;
+background:#f4f7f5;
+min-height:100vh;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* ===== HEADER ===== */
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 40px;
+background:linear-gradient(to right,#0f9d58,#0a7d44);
+color:white;
+}
+
+/* ===== LOGO ===== */
+
+.logo{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.logo img{
+height:80px;
+width:80px;
+object-fit:contain;
+}
+
+/* ===== TITLE ===== */
+
+.title{
+font-size:24px;
+font-weight:700;
+letter-spacing:1px;
+}
+
+/* ===== NAV ===== */
+
+.nav{
+display:flex;
+gap:25px;
+}
+
+.nav a{
+color:white;
+text-decoration:none;
+font-size:15px;
+font-weight:500;
+transition:0.3s;
+}
+
+.nav a:hover{
+color:#dcedc1;
+}
+
+/* ===== CONTAINER ===== */
+
+.container{
+padding:60px;
+}
+
+/* ===== WELCOME ===== */
+
+.welcome{
+margin-bottom:40px;
+}
+
+.welcome h2{
+font-size:40px;
+color:#0a6f3d;
+margin-bottom:10px;
+}
+
+.welcome p{
+color:#555;
+font-size:18px;
+}
+
+/* ===== SECTION ===== */
+
+section{
+background:white;
+margin-bottom:35px;
+padding:35px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+section:hover{
+transform:translateY(-4px);
+box-shadow:0 12px 25px rgba(0,0,0,0.12);
+}
+
+section h3{
+font-size:28px;
+color:#0f9d58;
+margin-bottom:25px;
+}
+
+/* ===== INPUTS ===== */
+
+label{
+font-weight:600;
+color:#444;
+display:block;
+margin-bottom:8px;
+}
+
+input,
+select,
+textarea{
+width:100%;
+padding:15px;
+margin-bottom:20px;
+border-radius:12px;
+border:1px solid #d9dfdc;
+font-family:'Poppins',sans-serif;
+font-size:15px;
+transition:0.3s;
+background:#fafafa;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+border-color:#0f9d58;
+outline:none;
+box-shadow:0 0 10px rgba(15,157,88,0.2);
+background:white;
+}
+
+textarea{
+height:140px;
+resize:none;
+}
+
+/* ===== BUTTON ===== */
+
+button{
+padding:15px 30px;
+border:none;
+border-radius:30px;
+background:linear-gradient(to right,#0f9d58,#0a7d44);
+color:white;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.03);
+box-shadow:0 8px 18px rgba(0,0,0,0.15);
+}
+
+/* ===== TABLE ===== */
+
+table{
+width:100%;
+border-collapse:collapse;
+overflow:hidden;
+border-radius:15px;
+margin-top:20px;
+}
+
+th{
+background:linear-gradient(to right,#0f9d58,#0a7d44);
+color:white;
+padding:15px;
+font-size:15px;
+}
+
+td{
+padding:15px;
+text-align:center;
+border-bottom:1px solid #e5e5e5;
+background:white;
+color:#444;
+}
+
+tr:hover td{
+background:#f3faf5;
+}
+
+.status{
+font-weight:600;
+color:#e67e22;
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+background:#0a7d44;
+color:white;
+padding:30px;
+text-align:center;
+}
+
+footer p{
+margin:8px 0;
+font-size:14px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:900px){
+
+.header{
+flex-direction:column;
+gap:20px;
+}
+
+.nav{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.container{
+padding:40px 25px;
+}
+
+.welcome h2{
+font-size:32px;
+}
+
+section{
+padding:25px;
+}
+
+table{
+font-size:14px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="page">
+
+<header class="header">
+
+<div class="logo">
+<img src="logo.jpeg" alt="Logo">
+<div class="title">Oman GreenTrack</div>
+</div>
+
+<nav class="nav">
+<a href="home.html">Home</a>
+<a href="#request">Report Waste</a>
+<a href="#myrequests">My Reports</a>
+<a href="login.html">Logout</a>
+</nav>
+
+</header>
+
+<div class="container">
+
+<div class="welcome">
+
+<h2>♻️ Company Waste Report</h2>
+
+<p>
+Submit recyclable and bulk waste reports through the Oman GreenTrack platform.
+</p>
+
+</div>
+
+<section id="request">
+
+<h3>📍 Report Waste</h3>
+
+<label>Location:</label>
+
+<select>
+
+<option value="">Select location</option>
+
+<option>Azaiba</option>
+<option>Seeb</option>
+<option>Ruwi</option>
+<option>Qurum</option>
+<option>Al Khoud</option>
+
+</select>
+
+<label>Waste Type:</label>
+
+<select>
+
+<option value="">Select waste type</option>
+
+<option>Recyclable Waste</option>
+<option>Bulk Waste</option>
+
+</select>
+
+<label>Report Date:</label>
+
+<input type="date" id="requestDate">
+
+<label>Description (Optional):</label>
+
+<textarea placeholder="Describe the waste issue"></textarea>
+
+<button>
+Submit Report
+</button>
+
+</section>
+
+<section id="myrequests">
+
+<h3>📋 My Reports</h3>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Location</th>
+<th>Waste Type</th>
+<th>Date</th>
+<th>Status</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>Muscat</td>
+<td>Recyclable Waste</td>
+<td>10/06/2026</td>
+<td class="status">Pending</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Seeb</td>
+<td>Bulk Waste</td>
+<td>11/06/2026</td>
+<td class="status">Completed</td>
+</tr>
+
+</table>
+
+</section>
+
+</div>
+
+<footer>
+
+<p>© 2026 Oman GreenTrack. All rights reserved.</p>
+
+<p>Contact: info@omangreentrack.com</p>
+
+<p>Keeping Oman Clean 🌿</p>
+
+</footer>
+
+</div>
+<script>
+
+window.onload = function(){
+
+document.getElementById("requestDate").valueAsDate = new Date();
+
+}
+
+</script>
+</body>
+</html>

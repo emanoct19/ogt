@@ -1,0 +1,536 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Employee Dashboard - Oman GreenTrack</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== GENERAL ===== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(to right,#0e8f4f,#0a6f3d);
+}
+
+/* ===== PAGE ===== */
+
+.page{
+width:85%;
+max-width:1400px;
+margin:auto;
+background:#f4f7f5;
+min-height:100vh;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* ===== HEADER ===== */
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 40px;
+background:linear-gradient(to right,#0f9d58,#0a7d44);
+color:white;
+}
+
+/* ===== LOGO ===== */
+
+.logo{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.logo img{
+height:80px;
+width:80px;
+object-fit:contain;
+}
+
+/* ===== TITLE ===== */
+
+.title{
+font-size:24px;
+font-weight:700;
+letter-spacing:1px;
+}
+
+/* ===== MAIN LAYOUT ===== */
+
+.container{
+display:flex;
+}
+
+/* ===== SIDEBAR ===== */
+
+.sidebar{
+width:220px;
+background:#14532d;
+min-height:100vh;
+padding-top:30px;
+}
+
+.sidebar a{
+display:block;
+padding:18px 25px;
+color:white;
+text-decoration:none;
+font-weight:500;
+transition:0.3s;
+border-left:4px solid transparent;
+}
+
+.sidebar a:hover{
+background:#0f9d58;
+border-left:4px solid #dcedc1;
+}
+
+/* ===== CONTENT ===== */
+
+.content{
+flex:1;
+padding:45px;
+}
+
+/* ===== TITLES ===== */
+
+.main-title{
+text-align:center;
+margin-bottom:40px;
+}
+
+.main-title h2{
+font-size:42px;
+color:#0a6f3d;
+margin-bottom:10px;
+}
+
+.main-title p{
+font-size:18px;
+color:#555;
+}
+
+/* ===== SUMMARY CARDS ===== */
+
+.cards{
+display:flex;
+gap:25px;
+flex-wrap:wrap;
+justify-content:center;
+margin-top:30px;
+margin-bottom:50px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:18px;
+width:180px;
+text-align:center;
+box-shadow:0 8px 20px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+box-shadow:0 12px 25px rgba(0,0,0,0.15);
+}
+
+.card h3{
+font-size:42px;
+color:#0f9d58;
+margin-bottom:10px;
+}
+
+.card p{
+color:#555;
+font-size:16px;
+}
+
+/* ===== TASK SECTION ===== */
+
+.task-section{
+background:white;
+padding:35px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.task-section h2{
+font-size:30px;
+color:#0f9d58;
+margin-bottom:25px;
+}
+
+/* ===== TABLE ===== */
+
+table{
+width:100%;
+border-collapse:collapse;
+overflow:hidden;
+border-radius:15px;
+}
+
+th{
+background:linear-gradient(to right,#0f9d58,#0a7d44);
+color:white;
+padding:15px;
+font-size:15px;
+}
+
+td{
+padding:15px;
+border-bottom:1px solid #e5e5e5;
+text-align:center;
+background:white;
+color:#444;
+}
+
+tr:hover td{
+background:#f3faf5;
+}
+
+/* ===== STATUS COLORS ===== */
+
+.pending{
+color:#e67e22;
+font-weight:600;
+}
+
+.progress{
+color:#3498db;
+font-weight:600;
+}
+
+.done{
+color:#27ae60;
+font-weight:600;
+}
+
+/* ===== BUTTON ===== */
+
+button{
+padding:10px 18px;
+border:none;
+border-radius:25px;
+background:linear-gradient(to right,#0f9d58,#0a7d44);
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 8px 18px rgba(0,0,0,0.15);
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+background:#0a7d44;
+color:white;
+padding:25px;
+text-align:center;
+}
+
+footer p{
+margin:8px 0;
+font-size:14px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:950px){
+
+.container{
+flex-direction:column;
+}
+
+.sidebar{
+width:100%;
+min-height:auto;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+padding:10px;
+}
+
+.sidebar a{
+border-left:none;
+border-bottom:3px solid transparent;
+}
+
+.sidebar a:hover{
+border-left:none;
+border-bottom:3px solid #dcedc1;
+}
+
+.content{
+padding:30px 20px;
+}
+
+.main-title h2{
+font-size:34px;
+}
+
+.cards{
+justify-content:center;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="page">
+
+<!-- ===== HEADER ===== -->
+
+<header class="header">
+
+<div class="logo">
+<img src="logo.jpeg" alt="Logo">
+<div class="title">Oman GreenTrack</div>
+</div>
+
+</header>
+
+<!-- ===== MAIN ===== -->
+
+<div class="container">
+
+<!-- ===== SIDEBAR ===== -->
+
+<div class="sidebar">
+
+<a href="#dashboard">Dashboard</a>
+
+<a href="#tasks">My Tasks</a>
+
+<a href="login.html">Logout</a>
+
+</div>
+
+<!-- ===== CONTENT ===== -->
+
+<div class="content">
+
+<!-- ===== DASHBOARD ===== -->
+
+<section id="dashboard">
+
+<div class="main-title">
+
+<h2>👨‍💼 Employee Dashboard</h2>
+
+<p>
+Manage assigned reports and update waste collection tasks efficiently through the Oman GreenTrack system.
+</p>
+
+</div>
+
+<!-- ===== SUMMARY ===== -->
+
+<div class="cards">
+
+<div class="card">
+<h3 id="total">0</h3>
+<p>Total Assigned</p>
+</div>
+
+<div class="card">
+<h3 id="pending">0</h3>
+<p>Pending</p>
+</div>
+
+<div class="card">
+<h3 id="progress">0</h3>
+<p>In Progress</p>
+</div>
+
+<div class="card">
+<h3 id="completed">0</h3>
+<p>Completed</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ===== TASKS ===== -->
+
+<section id="tasks" class="task-section">
+
+<h2>📋 Assigned Reports</h2>
+
+<table>
+
+  <thead>
+    <tr>
+      <th>AID</th>
+      <th>Location</th>
+      <th>Issue Type</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody id="reportTable"></tbody>
+
+</table>
+
+</section>
+
+</div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+
+<footer>
+
+<p>© 2026 Oman GreenTrack. All rights reserved.</p>
+
+<p>Contact: info@omangreentrack.com</p>
+
+<p>Keeping Oman Clean, One Report at a Time 🌿</p>
+
+</footer>
+
+</div>
+
+
+
+<script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+
+<script>
+/* ===== FIREBASE CONFIG ===== */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBgvIl3oxkqQJPGwhuRanWWAH-ER9SlUfs",
+  authDomain: "oman-green-track-d31ef.firebaseapp.com",
+  projectId: "oman-green-track-d31ef",
+  storageBucket: "oman-green-track-d31ef.firebasestorage.app",
+  messagingSenderId: "486855746154",
+  appId: "1:486855746154:web:a4cd7c8c41f793ca012013"
+};
+
+/* ===== INIT FIREBASE ===== */
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+
+// ================= STATUS CLASS FUNCTION =================
+function getStatusClass(status){
+  if(status === "Pending") return "pending";
+  if(status === "In Progress") return "progress";
+  if(status === "Completed") return "done";
+  return "";
+}
+
+
+// ================= LOAD REPORTS =================
+async function loadReports() {
+  const snapshot = await db.collection("reports").get();
+
+  let html = "";
+
+  snapshot.forEach(doc => {
+    const data = doc.data();
+
+    html += `
+      <tr>
+        <td>${doc.id}</td>
+        <td>${data.location || "N/A"}</td>
+        <td>${data.wasteType|| "N/A"}</td>
+        <td class="${getStatusClass(data.status)}">${data.status || "Pending"}</td>
+        <td>
+          <button onclick="updateStatus('${doc.id}', '${data.status}')">
+            Update
+          </button>
+        </td>
+      </tr>
+    `;
+  });
+
+  document.getElementById("reportTable").innerHTML = html;
+
+  loadStats(); // update cards too
+}
+
+
+// ================= UPDATE STATUS =================
+async function updateStatus(id, currentStatus) {
+
+  let newStatus = "";
+
+  if(currentStatus === "Pending"){
+    newStatus = "In Progress";
+  }
+  else if(currentStatus === "In Progress"){
+    newStatus = "Completed";
+  }
+  else {
+    return;
+  }
+
+  await db.collection("reports").doc(id).update({
+    status: newStatus
+  });
+
+  loadReports(); // refresh table
+}
+
+
+// ================= LOAD STATS =================
+async function loadStats() {
+
+  const snapshot = await db.collection("reports").get();
+
+  let total = 0;
+  let pending = 0;
+  let progress = 0;
+  let done = 0;
+
+  snapshot.forEach(doc => {
+    const s = doc.data().status;
+    total++;
+
+    if(s === "Pending") pending++;
+    else if(s === "In Progress") progress++;
+    else if(s === "Completed") done++;
+  });
+
+  document.querySelectorAll(".card h3")[0].innerText = total;
+  document.querySelectorAll(".card h3")[1].innerText = pending;
+  document.querySelectorAll(".card h3")[2].innerText = progress;
+  document.querySelectorAll(".card h3")[3].innerText = done;
+}
+
+
+// ================= INIT =================
+loadReports();
+</script>
+
+
+</body>
+</html>

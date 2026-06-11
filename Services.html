@@ -1,0 +1,386 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Services - Oman GreenTrack</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(to right,#0e8f4f,#0a6f3d);
+}
+
+/* PAGE */
+
+.page{
+width:85%;
+max-width:1400px;
+margin:auto;
+background:#f4f7f5;
+min-height:100vh;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* HEADER */
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 40px;
+background:linear-gradient(to right,#0f9d58,#0a7d44);
+color:white;
+}
+
+/* LOGO */
+
+.logo{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.logo img{
+height:80px;
+width:80px;
+object-fit:contain;
+}
+
+/* TITLE */
+
+.title{
+font-size:24px;
+font-weight:700;
+letter-spacing:1px;
+}
+
+/* NAV */
+
+.nav{
+display:flex;
+gap:25px;
+}
+
+.nav a{
+color:white;
+text-decoration:none;
+font-size:15px;
+font-weight:500;
+transition:0.3s;
+}
+
+.nav a:hover{
+color:#dcedc1;
+}
+
+/* SECTION */
+
+.section{
+padding:70px 60px;
+border-bottom:1px solid #d9dfdc;
+}
+
+/* INTRO */
+
+.intro{
+text-align:center;
+max-width:850px;
+margin:auto;
+}
+
+.intro h1{
+font-size:48px;
+color:#0a6f3d;
+margin-bottom:20px;
+}
+
+.intro p{
+font-size:18px;
+color:#555;
+line-height:1.8;
+}
+
+/* SERVICES GRID */
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+margin-top:60px;
+}
+
+/* SERVICE CARD */
+
+.card{
+background:white;
+padding:35px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+transition:0.3s;
+position:relative;
+overflow:hidden;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 15px 30px rgba(0,0,0,0.12);
+}
+
+.card::before{
+content:'';
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:6px;
+background:linear-gradient(to right,#0f9d58,#0a7d44);
+}
+
+.card h3{
+font-size:24px;
+margin-bottom:18px;
+color:#0f9d58;
+}
+
+.card p{
+color:#555;
+line-height:1.8;
+margin-bottom:20px;
+}
+
+/* MINI BUTTON */
+
+.card button{
+padding:10px 22px;
+border:none;
+border-radius:25px;
+background:linear-gradient(to right,#0f9d58,#0a7d44);
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+.card button:hover{
+transform:scale(1.05);
+}
+
+/* CTA SECTION */
+
+.cta{
+text-align:center;
+}
+
+.cta h2{
+font-size:36px;
+color:#0a6f3d;
+margin-bottom:20px;
+}
+
+.cta p{
+color:#555;
+margin-bottom:35px;
+font-size:18px;
+}
+
+/* MAIN BUTTON */
+
+.main-btn{
+padding:16px 38px;
+border:none;
+border-radius:35px;
+background:linear-gradient(to right,#0f9d58,#0a7d44);
+color:white;
+font-size:17px;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+.main-btn:hover{
+transform:scale(1.05);
+box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* FOOTER */
+
+footer{
+background:#0a7d44;
+color:white;
+padding:30px;
+text-align:center;
+}
+
+footer p{
+margin:8px 0;
+font-size:14px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.header{
+flex-direction:column;
+gap:20px;
+}
+
+.nav{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.section{
+padding:50px 30px;
+}
+
+.intro h1{
+font-size:38px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<!-- HEADER -->
+
+<header class="header">
+
+<div class="logo">
+<img src="logo.jpeg" alt="Logo">
+<div class="title">Oman GreenTrack</div>
+</div>
+
+<nav class="nav">
+<a href="Home.html">Home</a>
+<a href="Services.html">Services</a>
+<a href="Recycling Awareness.html">Awareness</a>
+<a href="Contactus.html">Contact</a>
+<a href="login.html">Login</a>
+</nav>
+
+</header>
+
+<!-- INTRO -->
+
+<section class="section">
+
+<div class="intro">
+
+<h1>🛠️ Our Services</h1>
+
+<p>
+Oman GreenTrack provides smart waste management services that help citizens report environmental issues quickly and efficiently. Our platform supports cleaner communities by improving communication between citizens and municipal authorities.
+</p>
+
+</div>
+
+<!-- SERVICES -->
+
+<div class="services">
+
+<div class="card">
+
+<h3>🚮 Overflowed Bins</h3>
+
+<p>
+Report overflowing waste bins that require immediate collection to maintain cleanliness and public hygiene.
+</p>
+
+<button>Learn More</button>
+
+</div>
+
+<div class="card">
+
+<h3>🪛 Broken Bins</h3>
+
+<p>
+Notify authorities about damaged or broken waste bins that need maintenance or replacement.
+</p>
+
+<button>Learn More</button>
+
+</div>
+
+<div class="card">
+
+<h3>📦 Bulk Waste Pickup</h3>
+
+<p>
+Request collection services for large waste items such as furniture, appliances, and bulky materials.
+</p>
+
+<button>Learn More</button>
+
+</div>
+
+<div class="card">
+
+<h3>♻️ Recycling Bin Issues</h3>
+
+<p>
+Report missing, damaged, or overflowing recycling bins to support better recycling practices.
+</p>
+
+<button>Learn More</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="section cta">
+
+<h2>Help Keep Oman Clean 🌱</h2>
+
+<p>
+Report waste related issues easily and support environmental sustainability across your community.
+</p>
+
+<a href="citizen dashboard.html#report">
+<button class="main-btn">
+Report Waste Now
+</button>
+</a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>© 2026 Oman GreenTrack. All rights reserved.</p>
+
+<p>Contact: info@omangreentrack.com</p>
+
+<p>Keeping Oman Clean, One Report at a Time 🌿</p>
+
+</footer>
+
+</div>
+
+</body>
+</html>
+
+
